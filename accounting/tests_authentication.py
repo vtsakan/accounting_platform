@@ -37,11 +37,45 @@ from core.auth_crypto import cipher
 from core.auth_mail import deliver, public_origin
 from core.redaction import RedactingFormatter, redact_text
 from .auth_models import AuthRateBucket, AuthSecurityState, AuthenticatorDevice, MFARecoveryCode
-from .auth_policy import AUTH_ERROR, bind_session, reserve_attempt, state_for
+from .auth_policy import AUTH_ERROR, bind_session, reserve_attempt, session_valid, state_for
 from .auth_services import code_digest, consume_recovery, issue_codes, verify_authenticator
 from .models import AccountantProfile, Office
 
 A = "00000000-0000-4000-8000-00000000000a"
+
+
+class IdleSessionPolicyTests(SimpleTestCase):
+    def test_idle_timeout_accepts_two_hours_and_rejects_the_next_second(self):
+        self.assertEqual(settings.AUTH_IDLE_SECONDS, 7200)
+        now = 100000.0
+        state = SimpleNamespace(revision=7)
+        with patch("accounting.auth_policy.time.time", return_value=now):
+            for elapsed in (1801, 7199, 7200, 7201):
+                with self.subTest(idle_seconds=elapsed):
+                    request = SimpleNamespace(session={"s13_started": now - 10000,
+                        "s13_last_activity": now - elapsed, "s13_revision": 7})
+                    self.assertEqual(session_valid(request, state), elapsed <= 7200)
+
+    def test_activity_renews_idle_window_and_preserves_absolute_session_age(self):
+        class Session(dict):
+            def set_expiry(self, value):
+                self.expiry = value
+        now = 100000.0
+        state = SimpleNamespace(revision=7)
+        request = SimpleNamespace(session=Session(s13_started=now - 8000,
+            s13_last_activity=now - 7100, s13_revision=7))
+        with patch("accounting.auth_policy.time.time", return_value=now):
+            bind_session(request, state)
+        self.assertEqual(request.session["s13_last_activity"], now)
+        self.assertEqual(request.session["s13_started"], now - 8000)
+        self.assertEqual(request.session.expiry, 0)
+        for elapsed in (7199, 7200, 7201):
+            with self.subTest(seconds_since_activity=elapsed):
+                with patch("accounting.auth_policy.time.time", return_value=now + elapsed):
+                    self.assertEqual(session_valid(request, state), elapsed <= 7200)
+        request.session["s13_last_activity"] = now + 20801
+        with patch("accounting.auth_policy.time.time", return_value=now + 20801):
+            self.assertFalse(session_valid(request, state))
 
 
 class AuthFixtures:
@@ -177,7 +211,7 @@ class StaffLoginTests(AuthFixtures, TestCase):
         self.assertEqual(response["Referrer-Policy"], "same-origin")
 
     def test_idle_and_absolute_timeouts_and_missing_metadata_fail_closed(self):
-        for field, value in (("s13_last_activity", time.time() - 1801), ("s13_started", time.time() - 28801), ("s13_revision", -1)):
+        for field, value in (("s13_last_activity", time.time() - settings.AUTH_IDLE_SECONDS - 1), ("s13_started", time.time() - 28801), ("s13_revision", -1)):
             self.login(self.accountant)
             session = self.client.session; session[field] = value; session.save()
             self.assertRedirects(self.client.get("/customers/"), "/login/?expired=1", fetch_redirect_response=False)

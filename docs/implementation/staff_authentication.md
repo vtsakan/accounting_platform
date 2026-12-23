@@ -30,7 +30,7 @@ Foreign `next` URLs are rejected. Logout is POST-only and destroys the session.
 
 | Rule | S13 implementation default |
 | --- | --- |
-| Idle / absolute session | 30 minutes / 8 hours, checked on the server |
+| Idle / absolute session | 120 minutes / 8 hours, checked on the server |
 | Cookie | Browser-session, HttpOnly, SameSite Lax; Secure in production |
 | Pending MFA / recovery setup permit | 10 minutes |
 | Recent MFA for replacement / backup regeneration | 5 minutes plus password recheck |

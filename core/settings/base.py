@@ -55,7 +55,7 @@ LOGGING = logging_config()
 
 # S13 initial security defaults; no Redis/worker or live-mail provider required.
 PASSWORD_RESET_TIMEOUT = 3600
-AUTH_IDLE_SECONDS = 1800
+AUTH_IDLE_SECONDS = 7200
 AUTH_ABSOLUTE_SECONDS = 28800
 AUTH_REAUTH_SECONDS = 300
 AUTH_MFA_PENDING_SECONDS = 600

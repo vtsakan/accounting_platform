@@ -1,0 +1,20 @@
+{
+  "status": "Prepared",
+  "scope": "deployment-helper-only-retry",
+  "failed_native_commit": "b483ffa7979cca630400d0f749ef16ace20e358f",
+  "application_context_digest": "sha256:8b55d758e6e22663f594e1c4e972ee4fc8d2a6f88fccd5aebf854638dcfff8a9",
+  "observed_status": "rolled_back_same_database",
+  "observed_hold_active": false,
+  "identified_contract_error": "idle120_host.install omitted capacity required by preview_cr012_label_runtime.runtime_check",
+  "correction": "Measure actual capacity before maintenance and record it in a separate retry journal",
+  "prepared_sha256": {
+    "tools/idle120_retry_host.py": "sha256:5ae2b8d71ad2c1b24d5b895cf03be6bf69371116cd3f2e6339cf571836c83814",
+    "tools/idle120_retry_update.py": "sha256:e86299910efaadc7621fd5ab997edebfbf740e2abb6ae4da125f4fa19823bf36"
+  },
+  "agent_runtime_executed": false,
+  "agent_tests_executed": false,
+  "image_rebuild_required": false,
+  "application_files_changed": 0,
+  "migrations_changed": 0,
+  "full_requirement_acceptances_pending": 85
+}

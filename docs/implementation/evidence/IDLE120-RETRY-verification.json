@@ -1,0 +1,131 @@
+{
+  "step": "IDLE120-RETRY",
+  "status": "Verified",
+  "verified_at": "2026-12-24T09:46:43+00:00",
+  "application_commit": "git:b483ffa7979cca630400d0f749ef16ace20e358f",
+  "deployment_commit": "git:411b2717b9e21468aae2b7b0fd98fd26153b3dcc",
+  "image": "europe-west1-docker.pkg.dev/accounting-514109/accounting-platform/web@sha256:6073b2696a5a66ed7ad70a1046bfee0334727fbd002bfabc2971013e5e9e2a68",
+  "application_context_digest": "sha256:8b55d758e6e22663f594e1c4e972ee4fc8d2a6f88fccd5aebf854638dcfff8a9",
+  "idle_minutes": 120,
+  "idle_seconds": 7200,
+  "activity_resets_idle_timer": true,
+  "absolute_session_hours": 8,
+  "production_tests_previously_passed": 1395,
+  "financial_cases_previously_passed": 36,
+  "deployment_guards_previously_passed": 257,
+  "production_suite_rerun": false,
+  "image_rebuilt": false,
+  "capacity_measured": {
+    "memory_kib": 4001148,
+    "available_kib_before": 1974380,
+    "data_disk_free_before": 46319529984,
+    "source_database_bytes": 17897139,
+    "visible_cpus": 2,
+    "accepted_vm_workload": "Pending D06"
+  },
+  "original_failed_journal_sha256": "sha256:b3df0f299a68f1e447c0b983f77d90aee0d7d6fe37592e61712c3c5b1ca72d94",
+  "original_failed_journal_retained": true,
+  "same_current_database": true,
+  "schema_migrations": 0,
+  "database_container_restarted": false,
+  "original_rows_preserved_before_activation": true,
+  "accounts_mfa_or_keys_reset": false,
+  "runtime": {
+    "python_memory_cgroups": {
+      "web": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "worker": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "scheduler": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "scanner": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "web_workers": 2,
+    "worker_concurrency": 1,
+    "scheduler_containers": 1,
+    "observed_memory_caps_mib": {
+      "web": 512,
+      "redis": 192,
+      "worker": 256,
+      "scheduler": 192,
+      "caddy": 128,
+      "scanner": 2560,
+      "db": 768
+    },
+    "web_cpu_cap": 1,
+    "broker": true,
+    "worker_healthy": true,
+    "scheduler_healthy": true,
+    "internal_ports_private": true,
+    "same_database_container_and_start_time": true,
+    "pinned_signing_and_database_material_retained": true,
+    "durable_queue_storage_retained": true,
+    "production_settings": {
+      "debug": false,
+      "hosts": [
+        "totalaccounting.duckdns.org"
+      ],
+      "origins": [
+        "https://totalaccounting.duckdns.org"
+      ],
+      "secure_cookies": true,
+      "proxy": [
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+      ],
+      "media": "/app/media",
+      "uid": 10001
+    },
+    "attachment_uploads_enabled": true,
+    "scanner_containers": 1,
+    "scanner_memory_cap_mib": 2560,
+    "scanner_memory_plus_swap_cap_mib": 4096,
+    "scanner_proof": {
+      "attachment_uploads_enabled": true,
+      "real_clean_stream_accepted": true,
+      "real_eicar_denied": true,
+      "scanner_unavailable_denied_without_writes": true,
+      "scanner_version": "ClamAV 1.5.5/28220/Wed Dec 23 06:28:08 2026",
+      "memory_observed_kib": {
+        "MemTotal": 4001148,
+        "MemAvailable": 1924952,
+        "SwapTotal": 2097148,
+        "SwapFree": 1910600
+      },
+      "scanner_memory_cap_mib": 2560,
+      "scanner_memory_plus_swap_cap_mib": 4096,
+      "full_workload_acceptance": "Pending D06"
+    },
+    "scanner_unavailable_denied_without_writes": true,
+    "vm_resized": false,
+    "retained_memory_kib": 4001148,
+    "vm_capacity_acceptance": "Pending D06; preview health only, no 50-session VM load claim"
+  },
+  "public_checks": {
+    "public_https_readiness": true,
+    "greek_login": true,
+    "same_origin_form_post": true,
+    "null_foreign_origin_denied": true,
+    "missing_csrf_denied": true,
+    "certificate_chain_and_hostname_verified": true,
+    "actual_browser_mfa_acceptance": "Pending operator login",
+    "material_login": true,
+    "immutable_image_static_assets_verified": 12
+  },
+  "agent_native_execution": false,
+  "full_requirement_acceptances_pending": 85,
+  "browser_acceptance": "Pending operator review"
+}

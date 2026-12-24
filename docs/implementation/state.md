@@ -893,3 +893,8 @@ Verified operator label correction: fresh1393/36 production-image gate and224 re
 <!-- CR012-LABEL-VM -->
 Verified operator label image rollout: same CURRENT42 database/65tables, fresh65/65 independent-key off-VM restores, unchanged4GiB scanner/memory/HTTPS profile, all prior journals/people/MFA/keys/queue retained. No clone/migration or data rewind. All85 full acceptances and browser/business/G2 Pending.
 <!-- /CR012-LABEL-VM -->
+
+
+<!-- IDLE120-RETRY -->
+Operator-Verified idle120 retry: tested1395/36 image reused without rebuild; actual capacity recorded, old failed journal retained, same current42 database and65 tables. Live inactivity120 minutes; absolute8-hour limit unchanged. All85 full acceptances Pending.
+<!-- /IDLE120-RETRY -->
